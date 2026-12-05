@@ -53,6 +53,6 @@ USER appuser
 
 EXPOSE 8000
 
-# Default command: STDIO MCP mode (can be overridden to streamable-http/sse)
+# Default command: Streamable HTTP mode on port 8000
 ENTRYPOINT ["obm-mcp"]
-CMD ["--transport", "stdio"]
+CMD ["--transport", "streamable-http", "--host", "0.0.0.0", "--port", "8000"]

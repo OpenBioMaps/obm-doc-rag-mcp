@@ -31,7 +31,7 @@ mkdir -p /srv/docker/obm-rag
 cd /srv/docker/obm-rag
 
 # 2. Download docker-compose.yml from GitHub
-curl -O https://raw.githubusercontent.com/<OWNER>/<REPO>/master/docker-compose.yml
+curl -O https://raw.githubusercontent.com/OpenBioMaps/obm-doc-rag-mcp/main/docker-compose.yml
 
 # 3. (Optional) Customize environment variables
 # cat << 'EOF' > .env
