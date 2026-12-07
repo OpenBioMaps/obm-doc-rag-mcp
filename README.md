@@ -51,10 +51,10 @@ For production public deployments, a domain name and TLS certificate (e.g., Let'
 ```nginx
 server {
     listen 443 ssl http2;
-    server_name mcp.openbiomaps.org;
+    server_name <SERVER_IP_OR_DOMAIN>;
 
-    ssl_certificate /etc/letsencrypt/live/mcp.openbiomaps.org/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/mcp.openbiomaps.org/privkey.pem;
+    ssl_certificate /etc/letsencrypt/live/<SERVER_IP_OR_DOMAIN>/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/<SERVER_IP_OR_DOMAIN>/privkey.pem;
 
     location /mcp {
         proxy_pass http://127.0.0.1:8000/mcp;
@@ -96,7 +96,7 @@ Add the server to your project's `.vscode/mcp.json` file (or user settings):
   "servers": {
     "openbiomaps-rag": {
       "type": "http",
-      "url": "https://mcp.openbiomaps.org/mcp"
+      "url": "https://<SERVER_IP_OR_DOMAIN>/mcp"
     }
   }
 }
@@ -114,13 +114,13 @@ In Cursor under **Settings -> Features -> MCP**:
 1. Click **Add new MCP server**.
 2. Name: `OpenBioMaps Docs`
 3. Type: `HTTP` (or `SSE`)
-4. URL: `https://mcp.openbiomaps.org/mcp`
+4. URL: `https://<SERVER_IP_OR_DOMAIN>/mcp`
 
 ---
 
 ### 3. Claude Desktop / Other Remote MCP Clients
 
-For clients supporting remote HTTP/SSE endpoints, supply the shared `https://mcp.openbiomaps.org/mcp` URL in the MCP configuration.
+For clients supporting remote HTTP/SSE endpoints, supply the shared `https://<SERVER_IP_OR_DOMAIN>/mcp` URL in the MCP configuration.
 
 ---
 
